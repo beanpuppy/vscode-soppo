@@ -1,0 +1,75 @@
+{
+  "name": "vscode-soppo",
+  "displayName": "Soppo",
+  "description": "Language support for Soppo",
+  "version": "0.1.0",
+  "publisher": "beanpuppy",
+  "license": "BSD-3-Clause",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/beanpuppy/vscode-soppo.git"
+  },
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "keywords": [
+    "soppo",
+    "go",
+    "golang"
+  ],
+  "activationEvents": [
+    "onLanguage:soppo"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "soppo",
+        "aliases": [
+          "Soppo",
+          "soppo"
+        ],
+        "extensions": [
+          ".sop"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "soppo",
+        "scopeName": "source.soppo",
+        "path": "./syntaxes/soppo.tmLanguage.json"
+      }
+    ],
+    "configuration": {
+      "type": "object",
+      "title": "Soppo",
+      "properties": {
+        "soppo.serverPath": {
+          "type": "string",
+          "default": "sopls",
+          "description": "Path to the sopls language server executable"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package"
+  },
+  "dependencies": {
+    "vscode-languageclient": "^9.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^25.0.0",
+    "@types/vscode": "^1.75.0",
+    "@vscode/vsce": "^3.7.0",
+    "typescript": "^5.0.0"
+  }
+}

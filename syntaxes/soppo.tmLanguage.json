@@ -1,0 +1,300 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Soppo",
+  "scopeName": "source.soppo",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#attributes" },
+    { "include": "#keywords" },
+    { "include": "#types" },
+    { "include": "#strings" },
+    { "include": "#numbers" },
+    { "include": "#operators" },
+    { "include": "#functions" },
+    { "include": "#variables" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.double-slash.soppo",
+          "match": "//.*$"
+        },
+        {
+          "name": "comment.block.soppo",
+          "begin": "/\\*",
+          "end": "\\*/"
+        }
+      ]
+    },
+    "attributes": {
+      "patterns": [
+        {
+          "name": "meta.attribute.soppo",
+          "begin": "^\\s*(\\[)",
+          "end": "(\\])\\s*$",
+          "beginCaptures": {
+            "1": { "name": "punctuation.definition.attribute.begin.soppo" }
+          },
+          "endCaptures": {
+            "1": { "name": "punctuation.definition.attribute.end.soppo" }
+          },
+          "patterns": [
+            {
+              "match": "([a-zA-Z_][a-zA-Z0-9_]*)\\.([a-zA-Z_][a-zA-Z0-9_]*)",
+              "captures": {
+                "1": { "name": "entity.name.namespace.soppo" },
+                "2": { "name": "entity.name.type.attribute.soppo" }
+              }
+            },
+            {
+              "match": "([a-zA-Z_][a-zA-Z0-9_]*)(?=\\s*[:{\\]])",
+              "name": "entity.name.type.attribute.soppo"
+            },
+            {
+              "match": "([a-zA-Z_][a-zA-Z0-9_]*)\\s*:",
+              "captures": {
+                "1": { "name": "variable.other.property.soppo" }
+              }
+            },
+            { "include": "#strings" },
+            { "include": "#numbers" },
+            { "include": "#keywords" }
+          ]
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.soppo",
+          "match": "\\b(break|case|continue|default|defer|else|fallthrough|for|go|goto|if|match|range|return|select)\\b"
+        },
+        {
+          "name": "keyword.declaration.soppo",
+          "match": "\\b(const|func|import|interface|package|struct|type|var)\\b"
+        },
+        {
+          "name": "keyword.declaration.enum.soppo",
+          "match": "\\benum\\b"
+        },
+        {
+          "name": "keyword.channel.soppo",
+          "match": "\\bchan\\b"
+        },
+        {
+          "name": "keyword.map.soppo",
+          "match": "\\bmap\\b"
+        },
+        {
+          "name": "constant.language.nil.soppo",
+          "match": "\\bnil\\b"
+        },
+        {
+          "name": "constant.language.boolean.soppo",
+          "match": "\\b(true|false)\\b"
+        }
+      ]
+    },
+    "types": {
+      "patterns": [
+        {
+          "name": "support.type.builtin.soppo",
+          "match": "\\b(any|bool|byte|comparable|complex64|complex128|error|float32|float64|int|int8|int16|int32|int64|rune|string|uint|uint8|uint16|uint32|uint64|uintptr)\\b"
+        },
+        {
+          "comment": "Nilable type prefix",
+          "match": "(\\?)(?=\\s*[\\*\\[\\(a-zA-Z])",
+          "name": "keyword.operator.nilable.soppo"
+        },
+        {
+          "name": "entity.name.type.soppo",
+          "match": "\\b[A-Z][a-zA-Z0-9_]*\\b"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.soppo",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            {
+              "name": "constant.character.escape.soppo",
+              "match": "\\\\."
+            },
+            {
+              "comment": "String interpolation with format specifier",
+              "name": "meta.embedded.expression.soppo",
+              "begin": "(\\{)",
+              "end": "(\\})",
+              "beginCaptures": {
+                "1": { "name": "punctuation.definition.interpolation.begin.soppo" }
+              },
+              "endCaptures": {
+                "1": { "name": "punctuation.definition.interpolation.end.soppo" }
+              },
+              "patterns": [
+                {
+                  "comment": "Format specifier",
+                  "match": ":[#0-9.+-]*[dxXoObbeEfFgGsqtvT]+",
+                  "name": "constant.other.format-spec.soppo"
+                },
+                { "include": "#variables" },
+                { "include": "#operators" },
+                { "include": "#functions" }
+              ]
+            },
+            {
+              "comment": "Escaped braces",
+              "match": "\\{\\{|\\}\\}",
+              "name": "constant.character.escape.soppo"
+            }
+          ]
+        },
+        {
+          "name": "string.quoted.raw.soppo",
+          "begin": "`",
+          "end": "`"
+        },
+        {
+          "name": "string.quoted.rune.soppo",
+          "match": "'([^'\\\\]|\\\\.)'"
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.hex.soppo",
+          "match": "\\b0[xX][0-9a-fA-F_]+\\b"
+        },
+        {
+          "name": "constant.numeric.octal.soppo",
+          "match": "\\b0[oO]?[0-7_]+\\b"
+        },
+        {
+          "name": "constant.numeric.binary.soppo",
+          "match": "\\b0[bB][01_]+\\b"
+        },
+        {
+          "name": "constant.numeric.float.soppo",
+          "match": "\\b[0-9][0-9_]*\\.[0-9_]+([eE][+-]?[0-9_]+)?\\b"
+        },
+        {
+          "name": "constant.numeric.imaginary.soppo",
+          "match": "\\b[0-9][0-9_]*i\\b"
+        },
+        {
+          "name": "constant.numeric.integer.soppo",
+          "match": "\\b[0-9][0-9_]*\\b"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "comment": "Non-nil assertion",
+          "match": "\\.\\(\\s*!nil\\s*\\)",
+          "name": "keyword.operator.assertion.notnull.soppo"
+        },
+        {
+          "name": "keyword.operator.assignment.soppo",
+          "match": "(:=|\\+=|-=|\\*=|/=|%=|&=|\\|=|\\^=|<<=|>>=|&\\^=|=)"
+        },
+        {
+          "name": "keyword.operator.comparison.soppo",
+          "match": "(==|!=|<=|>=|<|>)"
+        },
+        {
+          "name": "keyword.operator.logical.soppo",
+          "match": "(&&|\\|\\||!)"
+        },
+        {
+          "name": "keyword.operator.arithmetic.soppo",
+          "match": "(\\+\\+|--|\\+|-|\\*|/|%)"
+        },
+        {
+          "name": "keyword.operator.bitwise.soppo",
+          "match": "(&\\^|&|\\||\\^|<<|>>|~)"
+        },
+        {
+          "name": "keyword.operator.channel.soppo",
+          "match": "<-"
+        },
+        {
+          "comment": "Try operator for error handling",
+          "name": "keyword.operator.try.soppo",
+          "match": "\\s\\?(?:\\s|$|\\{)"
+        },
+        {
+          "name": "keyword.operator.spread.soppo",
+          "match": "\\.\\.\\."
+        }
+      ]
+    },
+    "functions": {
+      "patterns": [
+        {
+          "name": "support.function.builtin.soppo",
+          "match": "\\b(append|cap|close|complex|copy|delete|imag|len|make|new|panic|print|println|real|recover)\\b"
+        },
+        {
+          "comment": "Function declaration",
+          "match": "\\b(func)\\s+([a-zA-Z_][a-zA-Z0-9_]*)",
+          "captures": {
+            "1": { "name": "keyword.declaration.soppo" },
+            "2": { "name": "entity.name.function.soppo" }
+          }
+        },
+        {
+          "comment": "Method declaration on enum variant",
+          "match": "\\b(func)\\s+\\([^)]+\\)\\s+([a-zA-Z_][a-zA-Z0-9_]*)",
+          "captures": {
+            "1": { "name": "keyword.declaration.soppo" },
+            "2": { "name": "entity.name.function.method.soppo" }
+          }
+        },
+        {
+          "comment": "Function call",
+          "match": "([a-zA-Z_][a-zA-Z0-9_]*)\\s*(?=\\()",
+          "captures": {
+            "1": { "name": "entity.name.function.call.soppo" }
+          }
+        },
+        {
+          "comment": "Named argument in function call",
+          "match": "([a-zA-Z_][a-zA-Z0-9_]*)\\s*:",
+          "captures": {
+            "1": { "name": "variable.parameter.named.soppo" }
+          }
+        }
+      ]
+    },
+    "variables": {
+      "patterns": [
+        {
+          "comment": "Enum variant access",
+          "match": "([A-Z][a-zA-Z0-9_]*)\\.([A-Z][a-zA-Z0-9_]*)",
+          "captures": {
+            "1": { "name": "entity.name.type.soppo" },
+            "2": { "name": "variable.other.enummember.soppo" }
+          }
+        },
+        {
+          "comment": "Package/object member access",
+          "match": "([a-zA-Z_][a-zA-Z0-9_]*)\\.([a-zA-Z_][a-zA-Z0-9_]*)",
+          "captures": {
+            "1": { "name": "variable.other.object.soppo" },
+            "2": { "name": "variable.other.property.soppo" }
+          }
+        },
+        {
+          "name": "variable.other.soppo",
+          "match": "\\b[a-z_][a-zA-Z0-9_]*\\b"
+        }
+      ]
+    }
+  }
+}
